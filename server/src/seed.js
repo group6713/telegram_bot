@@ -3,7 +3,8 @@ import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-dotenv.config({ path: path.join(__dirname, '..', '..', '.env') });
+// .env.local (vercel env pull) ustun turadi — u yerda Turso ma'lumotlari bo'ladi
+dotenv.config({ path: [path.join(__dirname, '..', '..', '.env.local'), path.join(__dirname, '..', '..', '.env')] });
 const { getDb } = await import('./db.js');
 const db = await getDb();
 

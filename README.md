@@ -51,7 +51,31 @@ Telegram Mini App faqat **HTTPS** manzilni ochadi.
 
 > ngrok bepul tarifida har safar URL o'zgaradi — har gal `WEBAPP_URL` ni yangilang.
 
-## 4. Serverga deploy (VPS, Ubuntu misolida)
+## 4. Vercel + Turso + GitHub (bepul deploy)
+
+Loyiha Vercel'ga moslangan: frontend `webapp/dist` dan, API va bot webhook'i `api/index.js` funksiyasidan ishlaydi.
+`TURSO_DATABASE_URL` berilsa Turso, bo'lmasa lokal `server/shop.db` ishlatiladi.
+
+```bash
+npx vercel login
+npx vercel link --yes --project telegram-bot
+npx vercel git connect https://github.com/<user>/<repo>.git
+npx vercel integration add tursocloud/database   # Turso bazasi + TURSO_* env avtomatik
+npx vercel env pull .env.local                  # Turso ma'lumotlari lokalga
+npm run seed                                    # Turso'ga boshlang'ich ma'lumot
+npx vercel env add BOT_TOKEN production
+npx vercel env add WEBAPP_URL production        # https://<loyiha>.vercel.app
+npx vercel deploy --prod
+npm run set-webhook                             # .env dagi WEBAPP_URL = Vercel manzili
+```
+
+Shundan keyin `main` ga har bir `git push` avtomatik deploy qiladi.
+
+> ⚠️ Webhook o'rnatilgach lokal `npm run dev` ni ishga tushirmang — lokal bot webhook'ni o'chirib qo'yadi.
+> Bunday bo'lsa, `npm run set-webhook` ni qayta ishga tushiring.
+> Vercel Hobby rejasi faqat notijorat foydalanish uchun; tijoriy do'kon uchun Pro reja kerak.
+
+## 5. Serverga deploy (VPS, Ubuntu misolida)
 
 ```bash
 # Node.js 20 va build vositalari
