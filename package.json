@@ -1,0 +1,31 @@
+{
+  "name": "tg-shop",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "server",
+    "bot",
+    "webapp"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "seed": "npm run seed -w server",
+    "dev": "concurrently -n server,bot,web -c blue,green,magenta \"npm run dev -w server\" \"npm run dev -w bot\" \"npm run dev -w webapp\"",
+    "build": "npm run build -w webapp",
+    "start": "concurrently -n server,bot \"npm start -w server\" \"npm start -w bot\"",
+    "set-webhook": "node bot/src/set-webhook.js"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.15.0",
+    "express": "^4.21.2",
+    "grammy": "^1.33.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true
+  }
+}

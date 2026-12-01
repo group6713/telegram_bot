@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* Telegram SDK --tg-theme-* o'zgaruvchilarini avtomatik o'rnatadi; fallback — light */
+@theme {
+  --color-tg-bg: var(--tg-theme-bg-color, #ffffff);
+  --color-tg-bg2: var(--tg-theme-secondary-bg-color, #f1f1f4);
+  --color-tg-text: var(--tg-theme-text-color, #000000);
+  --color-tg-hint: var(--tg-theme-hint-color, #8e8e93);
+  --color-tg-link: var(--tg-theme-link-color, #2481cc);
+  --color-tg-btn: var(--tg-theme-button-color, #2481cc);
+  --color-tg-btn-text: var(--tg-theme-button-text-color, #ffffff);
+  --color-tg-section: var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, #ffffff));
+  --color-tg-destructive: var(--tg-theme-destructive-text-color, #e53935);
+}
+
+html, body {
+  background: var(--color-tg-bg2);
+  color: var(--color-tg-text);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+.skeleton { position: relative; overflow: hidden; background: color-mix(in srgb, var(--color-tg-hint) 18%, transparent); }
+.skeleton::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-tg-bg) 50%, transparent), transparent);
+  animation: shimmer 1.3s infinite;
+}
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fade-up .25s ease-out both; }
+@keyframes pop { 50% { transform: scale(1.25); } }
+.pop { animation: pop .3s ease; }
